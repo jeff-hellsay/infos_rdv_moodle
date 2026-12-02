@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Brief client Moodle</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/brief.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#formulaire">Aller au formulaire</a>
+  <header class="entete">
+    <div class="entete-ligne">
+      <h1>Brief client Moodle</h1>
+      <nav aria-label="Liens utiles" class="entete-liens">
+        <a href="confidentialite.html">Confidentialité</a>
+      </nav>
+    </div>
+    <p class="bandeau" role="note">
+      <strong>Données personnelles :</strong> saisissez des initiales (ex. M.D.) et des fonctions, jamais de noms complets. Pas de données sensibles ni d'appréciation sur une personne, y compris dans les zones de notes libres.
+    </p>
+  </header>
+
+  <main class="disposition">
+    <form id="formulaire" class="formulaire" novalidate aria-label="Saisie du brief" tabindex="-1">
+      <p class="aide">Aucun champ n'est obligatoire. Cochez « Non communiqué » quand le client n'a pas donné l'information. La saisie est enregistrée automatiquement dans ce navigateur uniquement : rien n'est envoyé sur Internet.</p>
+
+      <fieldset>
+        <legend>Client</legend>
+
+        <div class="champ" data-cle="client">
+          <label for="client">Nom du client</label>
+          <input id="client" data-champ="client" type="text" maxlength="200" autocomplete="off">
+          <label class="nc"><input type="checkbox" data-nc="client"> Non communiqué</label>
+        </div>
+
+        <div class="champ" data-cle="secteur">
+          <label for="secteur">Secteur</label>
+          <select id="secteur" data-champ="secteur">
+            <option value="">— Choisir —</option>
+            <option>CFA et organismes de formation</option>
+            <option>Établissements supérieurs et grandes écoles</option>
+            <option>Santé et médico-social</option>
+            <option>Industrie et agroalimentaire</option>
+            <option>Technologie, aéronautique et énergie</option>
+            <option>Droit, conseil et services aux entreprises</option>
+            <option>Institutions, fédérations et réseaux</option>
+            <option>Autre (hors des 7 cartes)</option>
+          </select>
+          <label class="nc"><input type="checkbox" data-nc="secteur"> Non communiqué</label>
+        </div>
+
+        <div class="champ" data-cle="intitule">
+          <label for="intitule">Intitulé affiché en page de titre</label>
+          <input id="intitule" data-champ="intitule" type="text" maxlength="200" autocomplete="off">
+          <label class="nc"><input type="checkbox" data-nc="intitule"> Non communiqué</label>
+        </div>
+
+        <div class="champ">
+          <label for="interloc">Interlocuteurs rencontrés (initiales et fonction)</label>
+          <input id="interloc" data-champ="interloc" type="text" maxlength="500" autocomplete="off"
+                 placeholder="M.D., directrice ; P.L., responsable pédagogique" aria-describedby="interloc-alerte">
+          <p id="interloc-alerte" class="alerte" hidden></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Volumétrie et calendrier</legend>
+
+        <div class="champ" data-cle="users">
+          <label for="users">Utilisateurs actifs par an</label>
+          <input id="users" data-champ="users" type="number" min="0" step="1" inputmode="numeric" aria-describedby="users-info">
+          <p id="users-info" class="info" aria-live="polite"></p>
+          <label class="nc"><input type="checkbox" data-nc="users"> Non communiqué</label>
+        </div>
+
+        <div class="champ">
+          <label for="pics">Pics d'activité connus</label>
+          <input id="pics" data-champ="pics" type="text" maxlength="300" autocomplete="off">
+        </div>
+
+        <div class="champ" data-cle="dateOffre">
+          <label for="date-offre">Date de l'offre</label>
+          <input id="date-offre" data-champ="dateOffre" type="date" aria-describedby="date-offre-info">
+          <p id="date-offre-info" class="info"></p>
+          <label class="nc"><input type="checkbox" data-nc="dateOffre"> Non communiqué</label>
+        </div>
+
+        <div class="champ" data-cle="dateLancement">
+          <label for="date-lancement">Réunion de lancement</label>
+          <input id="date-lancement" data-champ="dateLancement" type="date" aria-describedby="date-lancement-info date-lancement-alerte">
+          <p id="date-lancement-info" class="info"></p>
+          <p id="date-lancement-alerte" class="alerte" hidden>Attention : la réunion de lancement est antérieure à la date de l'offre.</p>
+          <label class="nc"><input type="checkbox" data-nc="dateLancement"> Non communiqué</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contexte et enjeux</legend>
+
+        <div class="champ" data-cle="contexte">
+          <label for="contexte">Notes de contexte (en vrac, une idée par ligne)</label>
+          <textarea id="contexte" data-champ="contexte" rows="5" maxlength="5000"></textarea>
+          <label class="nc"><input type="checkbox" data-nc="contexte"> Non communiqué</label>
+        </div>
+
+        <div class="champ" data-cle="enjeux">
+          <label for="enjeux">Notes d'enjeux (en vrac, une idée par ligne)</label>
+          <textarea id="enjeux" data-champ="enjeux" rows="5" maxlength="5000"></textarea>
+          <label class="nc"><input type="checkbox" data-nc="enjeux"> Non communiqué</label>
+        </div>
+
+        <section class="sous-bloc" aria-labelledby="titre-slide29">
+          <h3 id="titre-slide29">Version pour la slide 29 (facultatif)</h3>
+          <p class="aide">Un point par ligne, 4 maximum, 100 caractères maximum chacun. Si elle est vide, l'export utilise les notes brutes.</p>
+          <div class="champ">
+            <label for="ctx-s">Contexte, version slide</label>
+            <textarea id="ctx-s" data-champ="ctxS" rows="4" maxlength="1000" aria-describedby="ctx-s-alerte"></textarea>
+            <p id="ctx-s-alerte" class="alerte" hidden></p>
+          </div>
+          <div class="champ">
+            <label for="enj-s">Enjeux, version slide</label>
+            <textarea id="enj-s" data-champ="enjS" rows="4" maxlength="1000" aria-describedby="enj-s-alerte"></textarea>
+            <p id="enj-s-alerte" class="alerte" hidden></p>
+          </div>
+        </section>
+      </fieldset>
+
+      <fieldset>
+        <legend>Options</legend>
+        <div class="champ case">
+          <label><input type="checkbox" id="o-analytics" data-champ="oAnalytics"> Option m-analytics</label>
+        </div>
+        <div class="champ case avec-nombre">
+          <label><input type="checkbox" id="o-formation" data-champ="oFormation"> Formation complémentaire</label>
+          <label for="o-formation-n" class="sous-label">Nombre de journées</label>
+          <input id="o-formation-n" data-champ="oFormationN" data-depend="oFormation" type="number" min="1" step="1" inputmode="numeric">
+        </div>
+        <div class="champ case avec-nombre">
+          <label><input type="checkbox" id="o-tokens" data-champ="oTokens"> Crédit de tokens IA</label>
+          <label for="o-tokens-n" class="sous-label">Montant en €</label>
+          <input id="o-tokens-n" data-champ="oTokensN" data-depend="oTokens" type="number" min="0" step="1" inputmode="numeric">
+        </div>
+        <div class="champ">
+          <label for="o-autres">Autres options évoquées</label>
+          <input id="o-autres" data-champ="oAutres" type="text" maxlength="300" autocomplete="off">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Écarts au standard</legend>
+        <p class="aide">Laisser vide pour conserver le standard de la grille.</p>
+        <div class="grille-2">
+          <div class="champ">
+            <label for="e-accomp">Accompagnement projet (heures)</label>
+            <input id="e-accomp" data-champ="eAccomp" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="champ">
+            <label for="e-form">Formation gestionnaires (heures)</label>
+            <input id="e-form" data-champ="eForm" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="champ">
+            <label for="e-mesure">Heures sur mesure</label>
+            <input id="e-mesure" data-champ="eMesure" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="champ">
+            <label for="e-disque">Disque supplémentaire (blocs de 10 Go)</label>
+            <input id="e-disque" data-champ="eDisque" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hébergement et slides conditionnelles</legend>
+        <div class="grille-3">
+          <div class="champ">
+            <label for="heberg">Hébergeur imposé</label>
+            <select id="heberg" data-champ="heberg">
+              <option>Aucun</option><option>AWS</option><option>Scaleway</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="s66">Slide 66 (m-analytics)</label>
+            <select id="s66" data-champ="s66">
+              <option>À trancher</option><option>Conserver</option><option>Retirer</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="s69">Slide 69 (gestion de CFA)</label>
+            <select id="s69" data-champ="s69">
+              <option>À trancher</option><option>Conserver</option><option>Retirer</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Remarques</legend>
+        <div class="champ">
+          <label for="remarques">Remarques (concurrence, budget cible, contraintes)</label>
+          <textarea id="remarques" data-champ="remarques" rows="4" maxlength="3000"></textarea>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="panneau" aria-labelledby="titre-panneau">
+      <h2 id="titre-panneau">Exports</h2>
+
+      <div class="compteur" id="compteur" aria-live="polite">
+        <p class="compteur-total" id="compteur-total"></p>
+        <p class="compteur-manque" id="compteur-manque"></p>
+        <p class="aide" id="compteur-phrase">Ce qui manque sera signalé « à compléter » dans l'offre.</p>
+      </div>
+
+      <div class="onglets" role="tablist" aria-label="Formats d'export">
+        <button type="button" role="tab" id="onglet-offre" aria-controls="panneau-offre" aria-selected="true">Pour l'offre</button>
+        <button type="button" role="tab" id="onglet-odoo" aria-controls="panneau-odoo" aria-selected="false" tabindex="-1">Pour Odoo</button>
+      </div>
+      <div role="tabpanel" id="panneau-offre" aria-labelledby="onglet-offre" class="onglet-panneau">
+        <p class="aide">À coller dans le premier message de la conversation, avec le PPTX modèle en pièce jointe.</p>
+        <label for="export-offre" class="visuellement-cache">Texte du brief pour l'offre</label>
+        <textarea id="export-offre" class="export" readonly rows="14"></textarea>
+      </div>
+      <div role="tabpanel" id="panneau-odoo" aria-labelledby="onglet-odoo" class="onglet-panneau" hidden>
+        <p class="aide">À coller dans les notes internes de l'opportunité.</p>
+        <label for="export-odoo" class="visuellement-cache">Texte de la fiche pour Odoo</label>
+        <textarea id="export-odoo" class="export" readonly rows="14"></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-copier" class="bouton">Copier</button>
+        <p id="copier-statut" class="statut" role="status"></p>
+      </div>
+
+      <div class="actions effacer">
+        <button type="button" id="btn-effacer" class="bouton danger">Tout effacer</button>
+        <p id="effacer-statut" class="statut" role="status"></p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
